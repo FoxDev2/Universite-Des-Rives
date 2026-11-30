@@ -1,6 +1,7 @@
 <?php
-include 'includes/head.php';
-include 'includes/navbar.php';
+$page_title = 'Université des Rives';
+require dirname(__DIR__) . '/templates/layout/head.php';
+require dirname(__DIR__) . '/templates/layout/navbar.php';
 ?>
 
 <main>
@@ -10,7 +11,7 @@ include 'includes/navbar.php';
             <h1 class="max-w-xl font-serif text-5xl leading-[1.05] text-emerald-950 sm:text-6xl">Le savoir prend racine. <span class="text-emerald-700">L’avenir s’ouvre.</span></h1>
             <p class="mt-6 max-w-lg text-lg leading-8 text-slate-600">À la rencontre des idées et des territoires, nous formons celles et ceux qui feront avancer le monde de demain.</p>
             <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <a href="inscription.php" class="inline-flex min-h-12 items-center justify-center rounded-sm bg-orange-700 px-6 text-sm font-semibold text-white transition-colors hover:bg-orange-800">Déposer ma candidature</a>
+                <a href="/inscription.php" class="inline-flex min-h-12 items-center justify-center rounded-sm bg-orange-700 px-6 text-sm font-semibold text-white transition-colors hover:bg-orange-800">Déposer ma candidature</a>
                 <a href="#formations" class="text-sm font-semibold text-emerald-950 underline decoration-emerald-300 underline-offset-4 hover:decoration-emerald-800">Explorer les formations</a>
             </div>
             <p class="mt-8 border-l-2 border-orange-600 pl-4 text-sm text-slate-600">Candidatures ouvertes pour la rentrée 2026–2027</p>
@@ -58,19 +59,19 @@ include 'includes/navbar.php';
             <p class="max-w-md text-sm leading-6 text-slate-600">Des parcours exigeants et ouverts, nourris par la recherche et ancrés dans les enjeux de notre époque.</p>
         </div>
         <div class="mt-2 grid md:grid-cols-2">
-            <a href="inscription.php" class="group flex items-center justify-between border-b border-slate-200 py-6 md:mr-8">
+            <a href="/inscription.php" class="group flex items-center justify-between border-b border-slate-200 py-6 md:mr-8">
                 <span><span class="block text-xs font-semibold uppercase tracking-widest text-slate-500">01</span><span class="mt-1 block font-serif text-xl text-emerald-950 group-hover:text-emerald-700">Sciences &amp; environnement</span></span>
                 <span class="text-2xl text-orange-700" aria-hidden="true">↗</span>
             </a>
-            <a href="inscription.php" class="group flex items-center justify-between border-b border-slate-200 py-6">
+            <a href="/inscription.php" class="group flex items-center justify-between border-b border-slate-200 py-6">
                 <span><span class="block text-xs font-semibold uppercase tracking-widest text-slate-500">02</span><span class="mt-1 block font-serif text-xl text-emerald-950 group-hover:text-emerald-700">Droit &amp; société</span></span>
                 <span class="text-2xl text-orange-700" aria-hidden="true">↗</span>
             </a>
-            <a href="inscription.php" class="group flex items-center justify-between border-b border-slate-200 py-6 md:mr-8">
+            <a href="/inscription.php" class="group flex items-center justify-between border-b border-slate-200 py-6 md:mr-8">
                 <span><span class="block text-xs font-semibold uppercase tracking-widest text-slate-500">03</span><span class="mt-1 block font-serif text-xl text-emerald-950 group-hover:text-emerald-700">Économie &amp; innovation</span></span>
                 <span class="text-2xl text-orange-700" aria-hidden="true">↗</span>
             </a>
-            <a href="inscription.php" class="group flex items-center justify-between border-b border-slate-200 py-6">
+            <a href="/inscription.php" class="group flex items-center justify-between border-b border-slate-200 py-6">
                 <span><span class="block text-xs font-semibold uppercase tracking-widest text-slate-500">04</span><span class="mt-1 block font-serif text-xl text-emerald-950 group-hover:text-emerald-700">Arts, langues &amp; cultures</span></span>
                 <span class="text-2xl text-orange-700" aria-hidden="true">↗</span>
             </a>
@@ -85,7 +86,7 @@ include 'includes/navbar.php';
             </div>
             <div class="md:pl-10">
                 <p class="leading-7 text-emerald-100">Bibliothèques ouvertes tard, ateliers associatifs, espaces de recherche et berges accessibles à pied : ici, la vie étudiante fait partie du parcours.</p>
-                <a href="connexion.php" class="mt-5 inline-block text-sm font-semibold text-lime-300 underline decoration-lime-700 underline-offset-4 hover:decoration-lime-300">Accéder au portail étudiant</a>
+                <a href="/connexion.php" class="mt-5 inline-block text-sm font-semibold text-lime-300 underline decoration-lime-700 underline-offset-4 hover:decoration-lime-300">Accéder au portail étudiant</a>
             </div>
         </div>
     </section>
@@ -95,8 +96,8 @@ include 'includes/navbar.php';
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-orange-700">Rentrée 2026–2027</p>
             <h2 class="mt-2 font-serif text-3xl text-emerald-950">Votre prochaine étape commence ici.</h2>
         </div>
-        <a href="inscription.php" class="inline-flex min-h-12 items-center justify-center self-start rounded-sm bg-orange-700 px-6 text-sm font-semibold text-white transition-colors hover:bg-orange-800 sm:self-auto">Commencer mon inscription</a>
+        <a href="/inscription.php" class="inline-flex min-h-12 items-center justify-center self-start rounded-sm bg-orange-700 px-6 text-sm font-semibold text-white transition-colors hover:bg-orange-800 sm:self-auto">Commencer mon inscription</a>
     </section>
 </main>
 
-<?php include 'includes/footer.php'; ?>
+<?php require dirname(__DIR__) . '/templates/layout/footer.php'; ?>

@@ -1,19 +1,22 @@
 <?php
 session_start();
-require_once 'fonctions.php';
-require_once 'database.php';
+require_once dirname(__DIR__) . '/Validation/RegistrationValidator.php';
+require_once dirname(__DIR__, 2) . '/config/database.php';
 
 
 if (isset($_POST['submit']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $_POST = sanitize_input($_POST);
-    $errors = array_merge(validate_data($_POST), validate_files($_FILES));
+    $_POST = \App\Validation\RegistrationValidator::sanitizeInput($_POST);
+    $errors = array_merge(
+        \App\Validation\RegistrationValidator::validateData($_POST),
+        \App\Validation\RegistrationValidator::validateFiles($_FILES)
+    );
 
 
     if (!empty($errors)) {
         $_SESSION['errors'] = $errors;
         $_SESSION['old_data'] = $_POST;
-        header('Location: ../inscription.php');
+        header('Location: /inscription.php');
         exit();
     }
     // else {
@@ -141,6 +144,5 @@ if (isset($_POST['submit']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
 
 }
-
 
 

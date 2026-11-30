@@ -1,9 +1,9 @@
 <?php
 session_start();
-include 'includes/head.php';
-include 'includes/navbar.php';
-include 'includes/sub-nav-inscription.php';
-
+$page_title = 'Université des Rives | Inscription';
+require dirname(__DIR__) . '/templates/layout/head.php';
+require dirname(__DIR__) . '/templates/layout/navbar.php';
+require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
 ?>
 
@@ -12,7 +12,7 @@ include 'includes/sub-nav-inscription.php';
 
 
   <form
-    action="config/traitement.php"
+    action="/submit-registration.php"
     method="POST"
     enctype="multipart/form-data"
     class="space-y-6"
@@ -746,4 +746,4 @@ include 'includes/sub-nav-inscription.php';
   </form>
 </main>
 
-<?php include 'includes/footer.php'; ?>
+<?php require dirname(__DIR__) . '/templates/layout/footer.php'; ?>

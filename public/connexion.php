@@ -1,7 +1,8 @@
 <?php
 $connexion_non_disponible = $_SERVER['REQUEST_METHOD'] === 'POST';
-include 'includes/head.php';
-include 'includes/navbar.php'
+$page_title = 'Université des Rives | Connexion étudiant';
+require dirname(__DIR__) . '/templates/layout/head.php';
+require dirname(__DIR__) . '/templates/layout/navbar.php';
 ?>
 
 <main class="mx-auto grid min-h-[calc(100vh-149px)] max-w-7xl md:grid-cols-2">
@@ -17,7 +18,7 @@ include 'includes/navbar.php'
           </div>
         <?php endif; ?>
 
-        <form class="mt-8 space-y-5" method="post" action="connexion.php">
+        <form class="mt-8 space-y-5" method="post" action="/connexion.php">
           <div>
             <label for="email" class="mb-1.5 block text-sm font-semibold text-slate-800">Adresse e-mail étudiante</label>
             <input id="email" name="email" type="email" autocomplete="username" required class="w-full rounded-sm border border-slate-300 bg-white px-3 py-3 text-slate-900 outline-none focus:border-emerald-800 focus:ring-2 focus:ring-emerald-800/20" placeholder="prenom.nom@etudiants.univ-rives.fr" />
@@ -29,7 +30,7 @@ include 'includes/navbar.php'
           <button type="submit" class="min-h-12 w-full rounded-sm bg-emerald-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-emerald-800">Se connecter</button>
         </form>
 
-        <p class="mt-6 text-sm text-slate-600">Pas encore inscrit ? <a href="inscription.php" class="font-semibold text-emerald-900 underline decoration-emerald-300 underline-offset-4 hover:decoration-emerald-800">Déposer un dossier</a></p>
+        <p class="mt-6 text-sm text-slate-600">Pas encore inscrit ? <a href="/inscription.php" class="font-semibold text-emerald-900 underline decoration-emerald-300 underline-offset-4 hover:decoration-emerald-800">Déposer un dossier</a></p>
       </div>
     </section>
 
@@ -43,6 +44,6 @@ include 'includes/navbar.php'
     </aside>
   </main>
 
-  <?php 
-  include 'includes/footer.php'
+  <?php
+  require dirname(__DIR__) . '/templates/layout/footer.php';
   ?>
