@@ -2,6 +2,8 @@
 
 namespace App\Validation;
 
+use finfo;
+
 final class RegistrationValidator
 {
     public static function sanitizeInput(array $data): array
@@ -97,6 +99,12 @@ final class RegistrationValidator
             'acte_naissance' => 'Acte de naissance',
         ];
         $maxSize = 2 * 1024 * 1024;
+        $allowedMimeTypes = [
+            'image/jpeg' => 'jpeg',
+            'image/jpg' => 'jpg',
+            'image/png' => 'png',
+            'application/pdf' => 'pdf'
+        ];
         $allowedExtensions = ['pdf', 'png', 'jpg', 'jpeg'];
         $pdfOnly = ['releve_bac', 'piece_scan'];
         $pdfOrPicture = ['photo', 'acte_naissance'];
@@ -122,17 +130,50 @@ final class RegistrationValidator
                 continue;
             }
 
-            $extension = strtolower(pathinfo($file['name'] ?? '', PATHINFO_EXTENSION));
-            if (in_array($field, $pdfOnly, true) && $extension !== 'pdf') {
+            $fileTempPath = $files[$field]['tmp_name'];
+            $finfo = new finfo(FILEINFO_MIME_TYPE);
+            $fileMimeType = $finfo->file($fileTempPath);
+
+            $fileExtension = '';
+
+            if (array_key_exists($fileMimeType, $allowedMimeTypes)) {
+                $fileExtension = $allowedMimeTypes[$fileMimeType];
+            } else {
+                $filesErrors[$field] = "Format de fichier interdit.";
+            }
+
+            if (in_array($field, $pdfOnly, true) && $fileExtension !== 'pdf') {
                 $filesErrors[$field] = 'Format de fichier incorrect, veuillez charger un PDF.';
                 continue;
             }
 
-            if (in_array($field, $pdfOrPicture, true) && !in_array($extension, $allowedExtensions, true)) {
+            if (in_array($field, $pdfOrPicture, true) && !in_array($fileExtension, $allowedExtensions, true)) {
                 $filesErrors[$field] = 'Format de fichier incorrect.';
             }
         }
 
         return $filesErrors;
+    }
+
+    public static function getSafeExtention(string $tempPath): string
+    {
+
+        $allowedMimeTypes = [
+            'image/jpeg' => 'jpeg',
+            'image/jpg' => 'jpg',
+            'image/png' => 'png',
+            'application/pdf' => 'pdf'
+        ];
+
+        $finfo = new finfo(FILEINFO_MIME_TYPE);
+        $fileMimeType = $finfo->file($tempPath);
+
+        $fileExtension = '';
+
+        if (array_key_exists($fileMimeType, $allowedMimeTypes)) {
+            $fileExtension = $allowedMimeTypes[$fileMimeType];
+        }
+        
+        return $fileExtension;
     }
 }

@@ -9,6 +9,16 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
 <main class="mx-auto max-w-4xl px-4 py-8">
 
+  <?php
+  // Le message flash est consommé ici pour qu'il ne réapparaisse pas au rechargement.
+  $flash = $_SESSION['flash'] ?? null;
+  unset($_SESSION['flash']);
+  ?>
+  <?php if (is_array($flash) && ($flash['type'] ?? null) === 'error') : ?>
+    <p class="mb-6 border-l-4 border-red-700 bg-red-50 px-4 py-3 text-sm text-red-900" role="alert">
+      <?= htmlspecialchars($flash['message'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+    </p>
+  <?php endif; ?>
 
 
   <form
