@@ -624,7 +624,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
         </div>
         <div>
-          <label class="label" for="releve_bac">Relevé de notes du bac *</label>
+          <label class="label" for="releve_bac">Relevé de notes du bac (PDF) *</label>
           <input
             id="releve_bac"
             name="releve_bac"
@@ -642,7 +642,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
         </div>
         <div>
-          <label class="label" for="piece_scan">Pièce d’identité (scan) *</label>
+          <label class="label" for="piece_scan">Pièce d’identité (scan PDF) *</label>
           <input
             id="piece_scan"
             name="piece_scan"
