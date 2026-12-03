@@ -680,65 +680,51 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
     </section>
 
     <!-- 7. Compte + validation → hachage avec password_hash() -->
-    <!-- <section class="bloc">
-          <h2>Compte étudiant</h2>
-          <p class="aide">
-            Vous utiliserez ces identifiants pour suivre votre dossier. Le mot
-            de passe sera hashé avant stockage.
-          </p>
-          <div class="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label class="label" for="mot_de_passe">Mot de passe *</label>
-              <input
-                id="mot_de_passe"
-                name="mot_de_passe"
-                type="password"
-                minlength="8"
-                autocomplete="new-password"
-                class="champ"
-                required
-              />
-              <p class="mt-1 text-xs text-slate-500">8 caractères minimum.</p>
-            </div>
-            <div>
-              <label class="label" for="mot_de_passe_confirm"
-                >Confirmer le mot de passe *</label
-              >
-              <input
-                id="mot_de_passe_confirm"
-                name="mot_de_passe_confirm"
-                type="password"
-                minlength="8"
-                autocomplete="new-password"
-                class="champ"
-                required
-              />
-            </div>
-          </div>
-          <div class="mt-5 space-y-2">
-            <label class="flex items-start gap-2 text-sm"
-              ><input
-                type="checkbox"
-                name="certifie"
-                value="1"
-                required
-                class="mt-1 accent-brand"
-              />
-              Je certifie que les informations fournies sont exactes. *</label
-            >
-            <label class="flex items-start gap-2 text-sm"
-              ><input
-                type="checkbox"
-                name="reglement"
-                value="1"
-                required
-                class="mt-1 accent-brand"
-              />
-              J’ai lu et j’accepte le règlement intérieur de l’université.
-              *</label
-            >
-          </div>
-        </section> -->
+    <section class="bloc">
+      <h2>Compte étudiant</h2>
+      <p class="aide">
+        Vous utiliserez ces identifiants pour vous connecter à votre compte étudiant.
+      </p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label class="label" for="mot_de_passe">Mot de passe *</label>
+          <input
+            id="mot_de_passe"
+            name="mot_de_passe"
+            type="password"
+            minlength="8"
+            autocomplete="new-password"
+            class="champ"
+            required />
+          <p class="mt-1 text-xs text-slate-500">8 caractères minimum.</p>
+
+          <?php
+          if (isset($_SESSION['errors']['mot_de_passe'])) : ?>
+            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['mot_de_passe']); ?></p>
+          <?php endif;
+          unset($_SESSION['errors']['mot_de_passe']); ?>
+
+        </div>
+        <div>
+          <label class="label" for="mot_de_passe_confirm">Confirmer le mot de passe *</label>
+          <input
+            id="mot_de_passe_confirm"
+            name="mot_de_passe_confirm"
+            type="password"
+            minlength="8"
+            autocomplete="new-password"
+            class="champ"
+            required />
+
+          <?php
+          if (isset($_SESSION['errors']['mot_de_passe_confirm'])) : ?>
+            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['mot_de_passe_confirm']); ?></p>
+          <?php endif;
+          unset($_SESSION['errors']['mot_de_passe_confirm']); ?>
+
+        </div>
+
+    </section>
 
     <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
       <button

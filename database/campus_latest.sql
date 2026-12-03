@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : localhost:3306
--- Généré le : mer. 25 nov. 2026 à 02:41
+-- Généré le : mer. 02 déc. 2026 à 17:30
 -- Version du serveur : 11.8.6-MariaDB-0+deb13u1 from Debian
 -- Version de PHP : 8.4.27
 
@@ -87,8 +87,16 @@ CREATE TABLE `etudiant` (
   `id_civilite` int(11) NOT NULL,
   `id_ville` int(11) NOT NULL,
   `id_situation` int(11) NOT NULL,
-  `id_responsable` int(11) NOT NULL
+  `id_responsable` int(11) NOT NULL,
+  `mot_de_passe` varchar(15) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `etudiant`
+--
+
+INSERT INTO `etudiant` (`id_etudiant`, `nom_etudiant`, `prenoms_etudiant`, `naissance_etudiant`, `lieu_naissance_etudiant`, `num_piece_etudiant`, `email_etudiant`, `tel_etudiant`, `nationalite_etudiant`, `adresse_etudiant`, `photo_identite_etudiant`, `piece_identite_etudiant`, `acte_naissance_etudiant`, `id_civilite`, `id_ville`, `id_situation`, `id_responsable`, `mot_de_passe`) VALUES
+(1, 'ADIGBLI', 'Shalom', '2007-09-18', 'Kpalimé', '20987654567890', 'shalomadigbli2024@gmail.com', '90023456', 'Togolaise', 'rue de l&#039;avenir', '/home/spoutnik/CODE/Universite-Des-Rives/storage/student/pictures/ca3e37b221ea9ef3d528e9cd75352826.jpeg', '/home/spoutnik/CODE/Universite-Des-Rives/storage/student/documents/fd744926dba70d8f6a6d9d1c59fbf7cd.pdf', '/home/spoutnik/CODE/Universite-Des-Rives/storage/student/pictures/134ac1115b679fbaf4fe05a9ef5972d6.jpeg', 1, 1, 1, 1, '');
 
 -- --------------------------------------------------------
 
@@ -197,6 +205,13 @@ CREATE TABLE `parcours_baccalaureat` (
   `id_etudiant` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Déchargement des données de la table `parcours_baccalaureat`
+--
+
+INSERT INTO `parcours_baccalaureat` (`id_parcours_baccalaureat`, `derniere_ecole_parcours_baccalaureat`, `annee_bac_parcours_baccalaureat`, `moyenne_bac_parcours_baccalaureat`, `releve_bac_parcours_baccalaureat`, `id_baccalaureat`, `id_mention`, `id_etudiant`) VALUES
+(1, 'CPAK', '2025', 12.00, '/home/spoutnik/CODE/Universite-Des-Rives/storage/student/documents/36d3b344d71e9bca84b5cbefef999da5.pdf', 3, 2, 1);
+
 -- --------------------------------------------------------
 
 --
@@ -215,6 +230,13 @@ CREATE TABLE `parcours_universitaire` (
   `id_etudiant` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Déchargement des données de la table `parcours_universitaire`
+--
+
+INSERT INTO `parcours_universitaire` (`id_parcours_universitaire`, `residence_parcours_universitaire`, `restaurant_parcours_universitaire`, `transport_parcours_universitaire`, `demande_bourse_parcours_universitaire`, `annee_academique_parcours_universitaire`, `id_niveau_entree`, `id_filiere`, `id_etudiant`) VALUES
+(1, 1, 0, 1, 0, '2026-2027', 1, 1, 1);
+
 -- --------------------------------------------------------
 
 --
@@ -225,6 +247,13 @@ CREATE TABLE `pays` (
   `id_pays` int(11) NOT NULL,
   `nom_pays` varchar(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `pays`
+--
+
+INSERT INTO `pays` (`id_pays`, `nom_pays`) VALUES
+(1, 'Togo');
 
 -- --------------------------------------------------------
 
@@ -239,6 +268,13 @@ CREATE TABLE `responsable` (
   `tel_responsable` varchar(25) NOT NULL,
   `lien_parente_responsable` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `responsable`
+--
+
+INSERT INTO `responsable` (`id_responsable`, `nom_prenom_responsable`, `profession_responsable`, `tel_responsable`, `lien_parente_responsable`) VALUES
+(1, 'Shal ADIGBLI', 'Pilote', '67873456', 'pere');
 
 -- --------------------------------------------------------
 
@@ -272,6 +308,13 @@ CREATE TABLE `ville` (
   `code_postal_ville` varchar(20) DEFAULT NULL,
   `id_pays` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `ville`
+--
+
+INSERT INTO `ville` (`id_ville`, `nom_ville`, `code_postal_ville`, `id_pays`) VALUES
+(1, 'Kpalimé', 'BP00', 1);
 
 --
 -- Index pour les tables déchargées
@@ -388,7 +431,7 @@ ALTER TABLE `civilite`
 -- AUTO_INCREMENT pour la table `etudiant`
 --
 ALTER TABLE `etudiant`
-  MODIFY `id_etudiant` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_etudiant` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT pour la table `faculte`
@@ -418,25 +461,25 @@ ALTER TABLE `niveau_entree`
 -- AUTO_INCREMENT pour la table `parcours_baccalaureat`
 --
 ALTER TABLE `parcours_baccalaureat`
-  MODIFY `id_parcours_baccalaureat` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_parcours_baccalaureat` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT pour la table `parcours_universitaire`
 --
 ALTER TABLE `parcours_universitaire`
-  MODIFY `id_parcours_universitaire` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_parcours_universitaire` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT pour la table `pays`
 --
 ALTER TABLE `pays`
-  MODIFY `id_pays` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_pays` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT pour la table `responsable`
 --
 ALTER TABLE `responsable`
-  MODIFY `id_responsable` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_responsable` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT pour la table `situation`
@@ -448,7 +491,7 @@ ALTER TABLE `situation`
 -- AUTO_INCREMENT pour la table `ville`
 --
 ALTER TABLE `ville`
-  MODIFY `id_ville` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_ville` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- Contraintes pour les tables déchargées

@@ -128,7 +128,12 @@ if (isset($_POST['submit']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
             $adresse_etudiant = $_POST["adresse"];
             $id_civilite = $_POST["civilite"];
             $id_situation = $_POST["situation_familiale"];
-            $query_etudiant = "INSERT INTO etudiant (nom_etudiant, prenoms_etudiant, naissance_etudiant, lieu_naissance_etudiant, num_piece_etudiant, email_etudiant, tel_etudiant, nationalite_etudiant, adresse_etudiant, id_civilite, id_ville, id_situation, id_responsable, photo_identite_etudiant, piece_identite_etudiant, acte_naissance_etudiant) VALUES (:nom, :prenom, :naissance, :lieu_naissance, :num_piece, :email, :tel, :nationalite, :adresse, :civilite, :ville, :situation, :responsable, :photo, :carte, :acte_naissance)";
+            $password = $_POST['mot_de_passe'];
+            $hashedPassword = password_hash(
+                $password,
+                PASSWORD_ARGON2ID
+            );
+            $query_etudiant = "INSERT INTO etudiant (nom_etudiant, prenoms_etudiant, naissance_etudiant, lieu_naissance_etudiant, num_piece_etudiant, email_etudiant, tel_etudiant, nationalite_etudiant, adresse_etudiant, id_civilite, id_ville, id_situation, id_responsable, photo_identite_etudiant, piece_identite_etudiant, acte_naissance_etudiant, mot_de_passe) VALUES (:nom, :prenom, :naissance, :lieu_naissance, :num_piece, :email, :tel, :nationalite, :adresse, :civilite, :ville, :situation, :responsable, :photo, :carte, :acte_naissance, :mot_de_passe)";
             $stmt_etudiant = $pdo->prepare($query_etudiant);
             $stmt_etudiant->execute(
                 [
@@ -147,7 +152,8 @@ if (isset($_POST['submit']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
                     'responsable' => $id_responsable,
                     'photo' => $fileDirnames['photo'],
                     'carte' => $fileDirnames['piece_scan'],
-                    'acte_naissance' => $fileDirnames['acte_naissance']
+                    'acte_naissance' => $fileDirnames['acte_naissance'],
+                    'mot_de_passe' => $hashedPassword,
                 ]
             );
 

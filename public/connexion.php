@@ -3,6 +3,7 @@ $connexion_non_disponible = $_SERVER['REQUEST_METHOD'] === 'POST';
 $page_title = 'Université des Rives | Connexion étudiant';
 require dirname(__DIR__) . '/templates/layout/head.php';
 require dirname(__DIR__) . '/templates/layout/navbar.php';
+//Needs input validator
 ?>
 
 <main class="mx-auto grid min-h-[calc(100vh-149px)] max-w-7xl md:grid-cols-2">

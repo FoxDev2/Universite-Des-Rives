@@ -71,6 +71,8 @@ final class RegistrationValidator
             'filiere' => 'Filière',
             'niveau' => 'Niveau',
             'annee_academique' => 'Année académique',
+            'mot_de_passe' => 'Mot de passe',
+            'mot_de_passe_confirm' => 'Confirmation de mot de passe',
         ];
 
         foreach ($requiredFields as $field => $label) {
@@ -84,6 +86,9 @@ final class RegistrationValidator
         }
         if (!empty($data['telephone']) && strlen($data['telephone']) > 8) {
             $errors['telephone'] = '8 caractères maximum pour numéro de téléphone.';
+        }
+        if ($data['mot_de_passe'] !== $data['mot_de_passe_confirm']) {
+            $errors['mot_de_passe_confirm'] = 'Mot de passe différent.';
         }
 
         return $errors;
@@ -176,4 +181,6 @@ final class RegistrationValidator
         
         return $fileExtension;
     }
+    
+   
 }
