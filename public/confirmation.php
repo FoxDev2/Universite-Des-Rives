@@ -16,7 +16,7 @@ require dirname(__DIR__) . '/templates/layout/navbar.php';
 ?>
 
 <main class="mx-auto max-w-4xl px-4 py-12">
-    <section class="border-y border-slate-200 py-10" aria-live="polite">
+    <section class="border-y border-slate-200 py-10 my-1 mx-auto" aria-live="polite">
         <p class="text-xs font-bold uppercase tracking-[0.18em] text-emerald-800">Confirmation</p>
         <h1 class="mt-3 font-serif text-3xl text-emerald-950 sm:text-4xl">Inscription enregistrée</h1>
         <p class="mt-4 max-w-2xl leading-7 text-slate-600">

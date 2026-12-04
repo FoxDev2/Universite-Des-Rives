@@ -405,8 +405,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
     <section class="bloc">
       <h2>Formation souhaitée</h2>
       <p class="aide">
-        En base de données, la filière sera une clé étrangère vers la table
-        <code>filieres</code>.
+        Choisissez les options qui correspondent à votre parcours de rêve.
       </p>
       <div class="grid gap-4 sm:grid-cols-6">
         <div class="sm:col-span-3">
