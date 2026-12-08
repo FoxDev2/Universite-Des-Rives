@@ -13,7 +13,7 @@
             <a class="transition-colors hover:text-emerald-800" href="#admissions">Admissions</a>
         </div>
         <div class="flex items-center gap-2 sm:gap-3">
-            <a href="/connexion.php" class="px-2 py-2 text-sm font-semibold text-emerald-950 hover:text-emerald-700 sm:px-3">Connexion</a>
+            <a href="/login.php" class="px-2 py-2 text-sm font-semibold text-emerald-950 hover:text-emerald-700 sm:px-3">Connexion</a>
             <a href="/inscription.php" class="rounded-sm bg-emerald-950 px-3 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-800 sm:px-5">S’inscrire</a>
         </div>
     </nav>

@@ -81,7 +81,7 @@ if (isset($_POST['submit']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
                 'type' => 'redirect',
                 'message' => 'Il semble que vous soyez déjà inscrit. Si tel est le cas, veuillez vous connecter à votre compte étudiant. Sinon, contactez l\'adresse en bas de page pour une éventuelle vérification de votre dossier.'
             ];
-            header('Location: /connexion.php');
+            header('Location: /login.php');
             exit();
         } else {
             try {

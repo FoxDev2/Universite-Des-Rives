@@ -76,7 +76,7 @@ CREATE TABLE `etudiant` (
   `prenoms_etudiant` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
   `naissance_etudiant` date NOT NULL,
   `lieu_naissance_etudiant` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `num_piece_etudiant` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL UNIQUE,
+  `num_piece_etudiant` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
   `email_etudiant` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
   `tel_etudiant` varchar(25) COLLATE utf8mb4_unicode_ci NOT NULL,
   `nationalite_etudiant` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
@@ -316,6 +316,7 @@ ALTER TABLE `civilite`
 --
 ALTER TABLE `etudiant`
   ADD PRIMARY KEY (`id_etudiant`),
+  ADD UNIQUE KEY `uq_num_piece_etudiant` (`num_piece_etudiant`),
   ADD UNIQUE KEY `uq_email_etudiant` (`email_etudiant`),
   ADD KEY `fk_etudiant_civilite` (`id_civilite`),
   ADD KEY `fk_etudiant_ville` (`id_ville`),

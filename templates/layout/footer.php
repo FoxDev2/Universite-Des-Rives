@@ -6,6 +6,7 @@
     </div>
   </footer>
   <script src="/assets/js/required-stars.js" defer></script>
+  <script src="/assets/js/flash-timeout.js"></script>
 </body>
 
 </html>
