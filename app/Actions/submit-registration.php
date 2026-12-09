@@ -2,7 +2,9 @@
 
 use function PHPSTORM_META\type;
 
-session_start();
+
+require_once dirname(__DIR__) . '/Auth/session.php';
+
 require_once dirname(__DIR__) . '/Validation/RegistrationValidator.php';
 require_once dirname(__DIR__, 2) . '/config/database.php';
 

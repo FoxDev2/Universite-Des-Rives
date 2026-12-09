@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once dirname(__DIR__) . '/app/Auth/session.php';
 
 // La confirmation n'est accessible qu'avec un flash de succès encore actif.
 $flash = $_SESSION['flash'] ?? null;

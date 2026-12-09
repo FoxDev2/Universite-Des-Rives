@@ -1,5 +1,7 @@
 <?php
-session_start();
+
+require_once dirname(__DIR__) . '/Auth/session.php';
+
 require_once dirname(__DIR__) . '/Validation/StudentLoginValidator.php';
 require_once dirname(__DIR__, 2) . '/config/database.php';
 
@@ -17,49 +19,41 @@ if (isset($_POST['submit']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
         exit();
     } else {
         # Si l'utilisateur ne figure pas en base, redirect vers inscription avec un flash error. Sinon continuer la vérif avec le password
-        $existenceQuery = "SELECT EXISTS (
-        SELECT 1
-        FROM etudiant 
-        WHERE email_etudiant = :email)
-        ";
-    }
-    $stmt_existence = $pdo->prepare($existenceQuery);
-    $stmt_existence->execute(
-        [
-            'email' => $_POST['email']
-        ]
-    );
-
-    $studentExist = (bool) $stmt_existence->fetchColumn();
-
-    if (!$studentExist) {
-        $_SESSION['flash'] = [
-            'type' => 'error',
-            'message' => 'Vous n\'êtes pas étudiant à l\'Université des Rives. Remplissez le formulaire ci dessous pour finaliser votre inscription.'
-        ];
-        header('Location: /inscription.php');
-        exit();
-    }else {
-        $passwordQuery = 'SELECT mot_de_passe FROM etudiant WHERE email_etudiant = :email';
-        $stmt_password = $pdo->prepare($passwordQuery);
-        $stmt_password->execute(
+        $studentQuery = 'SELECT id_etudiant, mot_de_passe FROM etudiant WHERE email_etudiant = :email';
+        $stmt_student = $pdo->prepare($studentQuery);
+        $stmt_student->execute(
             [
                 'email' => $_POST['email']
             ]
         );
 
-        $hashedPassword = $stmt_password->fetchColumn();
+        $student = $stmt_student->fetch(PDO::FETCH_ASSOC);
 
-        if ($hashedPassword !== false && password_verify($_POST['password'], $hashedPassword)) {
+        if ($student === false) {
             $_SESSION['flash'] = [
-                'type' => 'connect',
-                'message'=> 'Vous êtes connecté(e).'
+                'type' => 'error',
+                'message' => 'Vous n\'êtes pas étudiant à l\'Université des Rives. Remplissez le formulaire ci dessous pour finaliser votre inscription.'
             ];
-            header('Location: /student.php');
+            header('Location: /inscription.php');
             exit();
-        }else {
-            $_SESSION['errors']['password'] = 'Mot de passe incorrect.';
-            header('Location: /login.php');
+        } else {
+
+            $hashedPassword = $student['mot_de_passe'];
+
+            if (password_verify($_POST['password'], $hashedPassword)) {
+                session_regenerate_id(true);
+                $_SESSION['student_id'] = $student['id_etudiant'];
+                $_SESSION['flash'] = [
+                    'type' => 'connect',
+                    'message' => 'Vous êtes connecté(e).'
+                ];
+                header('Location: /student.php');
+                exit();
+            } else {
+                $_SESSION['errors']['password'] = 'Mot de passe incorrect.';
+                header('Location: /login.php');
+                exit();
+            }
         }
     }
 }

@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once dirname(__DIR__) . '/app/Auth/session.php';
+
 $flash = $_SESSION['flash'] ?? null;
 unset($_SESSION['flash']);
 

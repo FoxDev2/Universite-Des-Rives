@@ -1,5 +1,11 @@
 <?php
-session_start();
+require_once dirname(__DIR__) . '/app/Auth/session.php';
+
+if (!isset($_SESSION['student_id']) || !is_numeric($_SESSION['student_id'])) {
+	header('Location: /login.php');
+	exit();
+}
+
 $flash = $_SESSION['flash'] ?? null;
 unset($_SESSION['flash']);
 
