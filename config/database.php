@@ -25,12 +25,32 @@ try {
         throw new RuntimeException('Configuration de base de données incomplète.');
     }
 
+
+    $caPath = '/etc/ssl/cert.pem';
+
+    if (!is_readable($caPath)) {
+        throw new RuntimeException('Certificat CA introuvable ou inaccessible.');
+    }
+
+    $options = [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        Pdo\Mysql::ATTR_SSL_CA => $caPath,
+        Pdo\Mysql::ATTR_SSL_VERIFY_SERVER_CERT => true,
+    ];
+
     $pdo = new PDO(
         "mysql:host=$host;port=$port;dbname=$database;charset=utf8mb4",
         $username,
-        $password
+        $password,
+        $options
     );
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+    // $pdo = new PDO(
+    //     "mysql:host=$host;port=$port;dbname=$database;charset=utf8mb4",
+    //     $username,
+    //     $password
+    // );
+    // $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 } catch (Throwable $e) {
     error_log($e->getMessage());
     die("Erreur de connexion à la base de données.");
