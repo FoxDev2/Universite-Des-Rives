@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once dirname(__DIR__) . '/app/Auth/session.php';
+
 $page_title = 'Université des Rives | Inscription';
 require dirname(__DIR__) . '/templates/layout/head.php';
 require dirname(__DIR__) . '/templates/layout/navbar.php';

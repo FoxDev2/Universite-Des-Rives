@@ -18,7 +18,7 @@ require dirname(__DIR__) . '/templates/layout/navbar.php';
         </div>
         <div class="rise-in rise-in-delay relative md:col-span-6 md:col-start-7 lg:col-span-7">
             <img
-                class="aspect-[4/3] w-full object-cover"
+                class="aspect-4/3 w-full object-cover"
                 src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1500&q=85"
                 alt="Bâtiment universitaire contemporain entouré d’arbres"
                 fetchpriority="high" />
