@@ -6,7 +6,7 @@ use function PHPSTORM_META\type;
 require_once dirname(__DIR__) . '/Auth/session.php';
 
 require_once dirname(__DIR__) . '/Validation/RegistrationValidator.php';
-require_once dirname(__DIR__, 2) . '/config/database.php';
+
 
 
 if (isset($_POST['submit']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -60,6 +60,8 @@ if (isset($_POST['submit']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $fileDirnames = [];
 
         //Traitement des données et insertion dans la base de données
+
+        require_once dirname(__DIR__, 2) . '/config/database.php';
 
         $existenceQuery = 'SELECT EXISTS (
             SELECT 1

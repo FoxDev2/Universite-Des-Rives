@@ -3,7 +3,7 @@
 require_once dirname(__DIR__) . '/Auth/session.php';
 
 require_once dirname(__DIR__) . '/Validation/StudentLoginValidator.php';
-require_once dirname(__DIR__, 2) . '/config/database.php';
+
 
 if (isset($_POST['submit']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $_POST = \App\Validation\StudentLoginValidator::sanitizeInput($_POST);
@@ -18,6 +18,9 @@ if (isset($_POST['submit']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
         header('Location: /login.php');
         exit();
     } else {
+
+        require_once dirname(__DIR__, 2) . '/config/database.php';
+
         # Si l'utilisateur ne figure pas en base, redirect vers inscription avec un flash error. Sinon continuer la vérif avec le password
         $studentQuery = 'SELECT id_etudiant, mot_de_passe FROM etudiant WHERE email_etudiant = :email';
         $stmt_student = $pdo->prepare($studentQuery);
