@@ -1,31 +1,146 @@
 @import "tailwindcss";
 
+/*
+ * Design system — Université des Rives
+ * Direction artistique inspirée des thèmes universitaires classiques :
+ * rouge vif en couleur primaire, noir profond, surfaces blanches/grises.
+ * Tout passe par les tokens @theme : ne pas coder de couleurs/polices
+ * en dur dans les balises HTML.
+ */
+@theme {
+  /* Couleur primaire (rouge) */
+  --color-brand-50: #fef3f2;
+  --color-brand-100: #ffe4e0;
+  --color-brand-200: #ffc9c2;
+  --color-brand-300: #ffa598;
+  --color-brand-400: #fb6a5c;
+  --color-brand-500: #ee3324;
+  --color-brand-600: #d62618;
+  --color-brand-700: #b91f14;
+  --color-brand-800: #971e15;
+  --color-brand-900: #7f1d16;
+
+  /* Noir profond (barres, cartes sombres, titres) */
+  --color-ink-700: #333333;
+  --color-ink-800: #262626;
+  --color-ink-900: #171717;
+  --color-ink-950: #111111;
+
+  /* Surfaces et lignes */
+  --color-surface: #ffffff;
+  --color-surface-muted: #f7f7f7;
+  --color-line: #e7e7e7;
+
+  /* Texte secondaire */
+  --color-muted: #6f6f6f;
+
+  /* Typographies */
+  --font-sans: "Poppins", ui-sans-system, system-ui, sans-serif;
+  --font-display: "Poppins", ui-sans-system, system-ui, sans-serif;
+
+  /* Ombres */
+  --shadow-card: 0 10px 30px rgb(17 17 17 / 0.08);
+  --shadow-lift: 0 18px 44px rgb(17 17 17 / 0.16);
+
+  /* Rayons */
+  --radius-card: 0.5rem;
+
+  /* Animation d'apparition (voir reveal-on-scroll.js) */
+  --animate-rise: rise-in 700ms ease-out both;
+}
+
 @keyframes rise-in {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-.rise-in { animation: rise-in 700ms ease-out both; }
-.rise-in-delay { animation-delay: 160ms; }
+@layer components {
+  /* Boutons */
+  .btn-primary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-500 px-7 text-sm font-semibold uppercase tracking-wide text-white transition hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/40;
+  }
 
-@theme {
-  --color-ink: #022c22;
-  --color-brand: #047857;
-  --color-brand-dark: #064e3b;
-  --color-accent: #c2410c;
-  --color-accent-dark: #9a3412;
-  --color-paper: #fafaf9;
-  --font-sans: Inter, system-ui, sans-serif;
+  .btn-dark {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink-950 px-7 text-sm font-semibold uppercase tracking-wide text-white transition hover:bg-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/40;
+  }
+
+  .btn-outline {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-line bg-surface px-7 text-sm font-semibold uppercase tracking-wide text-ink-900 transition hover:border-brand-500 hover:text-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/30;
+  }
+
+  /* Étiquette rouge au-dessus des titres (façon « WELCOME TO ») */
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.18em] text-brand-600;
+  }
+
+  /* Titre de section centré avec filet rouge */
+  .section-heading {
+    @apply text-center;
+  }
+
+  .section-heading .rule {
+    @apply mx-auto mt-4 h-0.5 w-16 bg-brand-500;
+  }
+
+  /* Cartes sombres qui chevauchent le hero */
+  .feature-card {
+    @apply relative bg-ink-950 px-6 pb-7 pt-10 text-center text-white shadow-card;
+  }
+
+  .feature-card .badge {
+    @apply absolute -top-6 left-1/2 grid size-12 -translate-x-1/2 place-items-center rounded-full bg-brand-500 text-sm font-bold text-white;
+  }
+
+  /* Cartes de formations */
+  .course-card {
+    @apply flex h-full flex-col justify-between gap-6 rounded-card border border-line bg-surface p-7 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift;
+  }
+
+  /* Champs de formulaire */
+  .champ {
+    @apply w-full rounded-card border border-line bg-surface px-4 py-2.5 text-ink-900 placeholder:text-muted/70 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/25;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-ink-800;
+  }
+
+  /* Blocs du formulaire d'inscription */
+  .bloc {
+    @apply rounded-card border border-line bg-surface p-6 shadow-card;
+  }
+
+  .bloc h2 {
+    @apply mb-1 text-base font-bold uppercase tracking-wide text-ink-950;
+  }
+
+  .bloc p.aide {
+    @apply mb-5 text-sm text-muted;
+  }
+
+  /* Messages d'erreur de formulaire */
+  .field-error {
+    @apply my-2 text-sm text-brand-700;
+  }
 }
 
-@layer components {
-  .champ { @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30; }
+/* Apparition au défilement (pilotée par reveal-on-scroll.js).
+   L'état masqué ne s'applique que si JavaScript est actif (classe .js). */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 600ms ease-out, transform 600ms ease-out;
+}
 
-  .label { @apply mb-1 block text-sm font-medium text-slate-700; }
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
 
-  .bloc  { @apply rounded-lg border border-slate-200 bg-white p-6 shadow-sm; }
-
-  .bloc h2 { @apply mb-1 text-lg font-semibold text-ink; }
-  
-  .bloc p.aide { @apply mb-5 text-sm text-slate-500; }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

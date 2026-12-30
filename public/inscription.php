@@ -16,7 +16,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
   unset($_SESSION['flash']);
   ?>
   <?php if (is_array($flash) && ($flash['type'] ?? null) === 'error') : ?>
-    <p class="mb-6 border-l-4 border-red-700 bg-red-50 px-4 py-3 text-sm text-red-900" role="alert">
+    <p class="mb-6 rounded-card border-l-4 border-brand-500 bg-brand-50 px-4 py-3 text-sm text-brand-900" role="alert">
       <?= htmlspecialchars($flash['message'] ?? '', ENT_QUOTES, 'UTF-8') ?>
     </p>
   <?php endif; ?>
@@ -45,7 +45,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
           </select>
           <?php
           if (isset($_SESSION['errors']['civilite'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['civilite']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['civilite']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['civilite']); ?>
         </div>
@@ -64,7 +64,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
           <?php
           if (isset($_SESSION['errors']['nom'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['nom']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['nom']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['nom']); ?>
 
@@ -81,7 +81,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
           <?php
           if (isset($_SESSION['errors']['prenom'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['prenom']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['prenom']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['prenom']); ?>
 
@@ -97,7 +97,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
           <?php
           if (isset($_SESSION['errors']['date_naissance'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['date_naissance']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['date_naissance']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['date_naissance']); ?>
 
@@ -115,7 +115,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
           <?php
           if (isset($_SESSION['errors']['lieu_naissance'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['lieu_naissance']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['lieu_naissance']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['lieu_naissance']); ?>
 
@@ -132,7 +132,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
           <?php
           if (isset($_SESSION['errors']['nationalite'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['nationalite']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['nationalite']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['nationalite']); ?>
 
@@ -151,7 +151,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
           <?php
           if (isset($_SESSION['errors']['situation_familiale'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['situation_familiale']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['situation_familiale']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['situation_familiale']); ?>
 
@@ -169,7 +169,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
           <?php
           if (isset($_SESSION['errors']['piece_identite'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['piece_identite']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['piece_identite']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['piece_identite']); ?>
 
@@ -198,7 +198,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
           <?php
           if (isset($_SESSION['errors']['email'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['email']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['email']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['email']); ?>
 
@@ -217,7 +217,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
           <?php
           if (isset($_SESSION['errors']['telephone'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['telephone']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['telephone']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['telephone']); ?>
 
@@ -235,7 +235,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
           <?php
           if (isset($_SESSION['errors']['adresse'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['adresse']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['adresse']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['adresse']); ?>
 
@@ -252,7 +252,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
           <?php
           if (isset($_SESSION['errors']['code_postal'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['code_postal']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['code_postal']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['code_postal']); ?>
 
@@ -270,7 +270,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
           <?php
           if (isset($_SESSION['errors']['ville'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['ville']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['ville']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['ville']); ?>
 
@@ -288,7 +288,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
           <?php
           if (isset($_SESSION['errors']['pays'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['pays']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['pays']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['pays']); ?>
 
@@ -319,7 +319,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
           <?php
           if (isset($_SESSION['errors']['type_bac'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['type_bac']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['type_bac']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['type_bac']); ?>
 
@@ -339,7 +339,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
           <?php
           if (isset($_SESSION['errors']['annee_bac'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['annee_bac']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['annee_bac']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['annee_bac']); ?>
 
@@ -357,7 +357,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
           <?php
           if (isset($_SESSION['errors']['etablissement_precedent'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['etablissement_precedent']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['etablissement_precedent']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['etablissement_precedent']); ?>
 
@@ -376,7 +376,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
           <?php
           if (isset($_SESSION['errors']['moyenne'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['moyenne']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['moyenne']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['moyenne']); ?>
 
@@ -393,7 +393,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
           <?php
           if (isset($_SESSION['errors']['mention'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['mention']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['mention']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['mention']); ?>
 
@@ -422,7 +422,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
           <?php
           if (isset($_SESSION['errors']['faculte'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['faculte']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['faculte']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['faculte']); ?>
 
@@ -443,7 +443,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
           <?php
           if (isset($_SESSION['errors']['filiere'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['filiere']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['filiere']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['filiere']); ?>
 
@@ -461,7 +461,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
           <?php
           if (isset($_SESSION['errors']['niveau'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['niveau']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['niveau']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['niveau']); ?>
 
@@ -480,7 +480,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
           <?php
           if (isset($_SESSION['errors']['annee_academique'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['annee_academique']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['annee_academique']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['annee_academique']); ?>
 
@@ -495,7 +495,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
                     name="regime"
                     value="initial"
                     checked
-                    class="accent-brand"
+                    class="accent-brand-500"
                   />
                   Initial</label
                 >
@@ -504,7 +504,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
                     type="radio"
                     name="regime"
                     value="alternance"
-                    class="accent-brand"
+                    class="accent-brand-500"
                   />
                   Alternance</label
                 >
@@ -517,25 +517,25 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
                 type="checkbox"
                 name="options[]"
                 value="logement"
-                class="accent-brand" />
+                class="accent-brand-500" />
               Résidence universitaire</label>
             <label class="flex items-center gap-2 text-sm"><input
                 type="checkbox"
                 name="options[]"
                 value="restauration"
-                class="accent-brand" />
+                class="accent-brand-500" />
               Restaurant universitaire</label>
             <label class="flex items-center gap-2 text-sm"><input
                 type="checkbox"
                 name="options[]"
                 value="transport"
-                class="accent-brand" />
+                class="accent-brand-500" />
               Transport</label>
             <label class="flex items-center gap-2 text-sm"><input
                 type="checkbox"
                 name="options[]"
                 value="bourse"
-                class="accent-brand" />
+                class="accent-brand-500" />
               Demande de bourse</label>
           </div>
         </fieldset>
@@ -613,11 +613,11 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
             type="file"
             accept="image/jpeg,image/png"
             required
-            class="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-accent file:px-3 file:py-2 file:text-white hover:file:bg-accent-dark" />
+            class="block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-brand-500 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-brand-600" />
 
           <?php
           if (isset($_SESSION['errors']['photo'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['photo']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['photo']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['photo']); ?>
 
@@ -631,11 +631,11 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
             type="file"
             accept=".pdf,image/jpeg,image/png"
             required
-            class="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-accent file:px-3 file:py-2 file:text-white hover:file:bg-accent-dark" />
+            class="block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-brand-500 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-brand-600" />
 
           <?php
           if (isset($_SESSION['errors']['releve_bac'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['releve_bac']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['releve_bac']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['releve_bac']); ?>
 
@@ -649,11 +649,11 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
             type="file"
             accept=".pdf,image/jpeg,image/png"
             required
-            class="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-accent file:px-3 file:py-2 file:text-white hover:file:bg-accent-dark" />
+            class="block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-brand-500 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-brand-600" />
 
           <?php
           if (isset($_SESSION['errors']['piece_scan'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['piece_scan']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['piece_scan']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['piece_scan']); ?>
 
@@ -666,11 +666,11 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
             name="acte_naissance"
             type="file"
             accept=".pdf,image/jpeg,image/png"
-            class="block w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-accent file:px-3 file:py-2 file:text-white hover:file:bg-accent-dark" />
+            class="block w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-brand-500 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white hover:file:bg-brand-600" />
 
           <?php
           if (isset($_SESSION['errors']['acte_naissance'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['acte_naissance']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['acte_naissance']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['acte_naissance']); ?>
 
@@ -696,11 +696,11 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
             autocomplete="new-password"
             class="champ"
             required />
-          <p class="mt-1 text-xs text-slate-500">8 caractères minimum.</p>
+          <p class="mt-1 text-xs text-muted">8 caractères minimum.</p>
 
           <?php
           if (isset($_SESSION['errors']['mot_de_passe'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['mot_de_passe']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['mot_de_passe']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['mot_de_passe']); ?>
 
@@ -718,7 +718,7 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
 
           <?php
           if (isset($_SESSION['errors']['mot_de_passe_confirm'])) : ?>
-            <p class="text-red-800 my-2"><?php echo htmlspecialchars($_SESSION['errors']['mot_de_passe_confirm']); ?></p>
+            <p class="field-error"><?php echo htmlspecialchars($_SESSION['errors']['mot_de_passe_confirm']); ?></p>
           <?php endif;
           unset($_SESSION['errors']['mot_de_passe_confirm']); ?>
 
@@ -729,13 +729,13 @@ require dirname(__DIR__) . '/templates/inscription/subnav.php';
     <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
       <button
         type="reset"
-        class="rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 cursor-pointer">
+        class="btn-outline cursor-pointer">
         Effacer le formulaire
       </button>
       <button
         type="submit"
         name="submit"
-        class="rounded-md bg-accent px-6 py-2.5 text-sm font-semibold text-white hover:bg-accent-dark focus:outline-none focus:ring-2 focus:ring-accent/40 cursor-pointer">
+        class="btn-primary cursor-pointer">
         Envoyer mon inscription
       </button>
     </div>
